@@ -1,6 +1,6 @@
 # Family Learning OS data dictionary
 
-**Mayank only · 13 December 2026 (IST)** · Read-only schema inventory for the owner-confirmed Family Learning OS base. It replaces the previous inventory, which described an unrelated application default. Never access the personal career base or other learners' data.
+**Mayank only · Step 5.2 · 16 December 2026 (IST)** · Read-only schema inventory for the owner-confirmed Family Learning OS base. It replaces the previous inventory, which described an unrelated application default. Never access the personal career base or other learners' data.
 
 The Airtable metadata API returned **20 tables, 323 fields and 114 link fields in 57 reciprocal pairs**. Thirteen tables link directly to Students. No linked record values, student IDs, configuration contents, files or credentials are stored here. Table and field IDs below identify schema objects only.
 
@@ -12,7 +12,7 @@ The Airtable metadata API returned **20 tables, 323 fields and 114 link fields i
 - The direct Student links are multi-record fields. For any future learner query, require one verified owner and a source restriction that excludes unrelated and shared rows. Verify parent and child paths before including related data. Never list all students to select one in code.
 - [Questions](#questions) inherits scope through Assessment. [Learning Items](#learning-items) can belong to several programs. Only traverse verified paths. Shared curriculum metadata cannot establish ownership of personal work.
 - [Sources](#sources) has two fields labelled Source Processing Jobs. The distinct field IDs point back to Candidate Sources and Verified Source respectively. Resolve them by ID. Do not merge or recreate these fields.
-- Computed fields below list their input fields. Their presence does not establish approved scoring or scheduling rules. Check expressions, automation, permissions and consumer behavior before relying on them.
+- The computed fields below list their inputs. The live expressions and their limits appear in [Computed fields](#computed-fields). Confirm external automation, permissions and consumer behavior before relying on them.
 
 ## Reuse and gap review
 
@@ -26,7 +26,57 @@ The Airtable metadata API returned **20 tables, 323 fields and 114 link fields i
 | Mistakes, revision and mastery | Mistakes, Revisions, Student Learning States and Evidence | Resolve conflicting due dates, define rechecks, distinguish confidence from mastery and establish evidence eligibility. Source/Origin is insufficient by itself to exclude synthetic attempts. |
 | Dashboards and parent reports | Curriculum Coverage and learner-scoped states, assessments and revision records | Confirm role and recipient controls, reporting periods and reconciliation. Plugin Registry describes available configuration fields only. |
 
-No row audit, automation inventory or workflow validation is implied by this list. See the [dependency map](DEPENDENCY_MAP.md) and [open decisions](DECISION_LOG.md) before proposing new fields.
+The separate private Step 5.2 audit report covers scoped record counts, duplicate keys, ownership gaps and evidence quality. This dictionary contains schema metadata only. See the [dependency map](DEPENDENCY_MAP.md) and [open decisions](DECISION_LOG.md) before proposing new fields.
+
+## Live schema verification
+
+The 16 December metadata read matched the prior inventory on all 20 table IDs, primary fields, 323 field IDs, names and types, numeric field precision, select choices and 57 inverse link pairs. Each table section includes the view name, type and schema ID returned by Airtable. There were **20 views**, one grid named Grid view on each table. No other view types were returned. Metadata did not establish hidden columns, row filters, grouping, sorting, sharing, interface pages, permissions or automation execution.
+
+| Field type | Count | Field type | Count |
+| --- | ---: | --- | ---: |
+| multipleRecordLinks | 114 | singleSelect | 54 |
+| multilineText | 50 | singleLineText | 48 |
+| number | 20 | date | 16 |
+| url | 6 | formula | 4 |
+| checkbox | 4 | dateTime | 4 |
+| count | 2 | multipleAttachments | 1 |
+
+## Computed fields
+
+Airtable marked all four formulas and both count fields valid. No rollup or lookup fields were returned. Expressions below use the original field IDs from the metadata. The field rows in each table give their readable names.
+
+| Table and field | Current behavior | Interpretation limit |
+| --- | --- | --- |
+| Student Learning States · Mistake Count | Counts links in Mistakes | Includes all linked mistakes regardless of status or origin. |
+| Student Learning States · Evidence Count | Counts links in Evidence | Does not test eligibility or independence. |
+| Student Learning States · Days Since Last Review | Whole-day difference between today and Last Tested. Blank if missing. | Last Revised is a separate field and is ignored. |
+| Student Learning States · Forgetting Risk | Unknown without Last Tested. High at 30 days or more, Medium at 14–29, Low below 14. | A date threshold alone cannot confirm recall or mastery. |
+| Student Learning States · Child Coverage | Blank without a linked Learning Item. Otherwise returns fixed text. | Does no child traversal, counting or coverage calculation. |
+| Assessments · Percentage | Score divided by positive Total Marks times 100, otherwise blank. Numeric result has zero decimal places of precision. | No check of missing score, question totals, provisional status or evaluator approval. |
+
+**Days Since Last Review**
+
+```text
+IF({fldiwR7om0LT02qVf}=BLANK(),BLANK(),DATETIME_DIFF(TODAY(),{fldiwR7om0LT02qVf},'days'))
+```
+
+**Forgetting Risk**
+
+```text
+IF({fldiwR7om0LT02qVf}=BLANK(),"Unknown",IF(DATETIME_DIFF(TODAY(),{fldiwR7om0LT02qVf},'days')>=30,"High",IF(DATETIME_DIFF(TODAY(),{fldiwR7om0LT02qVf},'days')>=14,"Medium","Low")))
+```
+
+**Child Coverage**
+
+```text
+IF({fldbphlmpzmRQpd2R}=BLANK(),BLANK(),"Derived from linked child Learning Items")
+```
+
+**Percentage**
+
+```text
+IF({fldo4xteGbZM2y0tR}>0, {fldCl07xtDVzKoONU}/{fldo4xteGbZM2y0tR}*100, BLANK())
+```
 
 ## Table index
 
@@ -59,6 +109,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 
 `tblAGt94PYF2nN5gR` · [Index](#table-index)
 
+View · Grid view · `grid` · `viwLKvaBias34Ck7X`
+
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
 | **Domain ID** | singleLineText | `fldAyQHJiY0hwhuk2` | — |
@@ -72,6 +124,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 ## Learning Skills
 
 `tblySvEXZDrco1AfS` · [Index](#table-index)
+
+View · Grid view · `grid` · `viwW0SU1zdRybUhNw`
 
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
@@ -90,6 +144,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 ## Students
 
 `tblgMaXB11eiJL2NC` · [Index](#table-index)
+
+View · Grid view · `grid` · `viw6DDNSflQOFxExE`
 
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
@@ -119,6 +175,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 
 `tbl5JGP2PTP2bOgTn` · [Index](#table-index)
 
+View · Grid view · `grid` · `viwJ3ZTHqNfN1Eqb6`
+
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
 | **Goal ID** | singleLineText | `fld90TSKE2UqS2N13` | — |
@@ -135,6 +193,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 ## Programs
 
 `tblC37jczfwqaAWhf` · [Index](#table-index)
+
+View · Grid view · `grid` · `viwIVuOszwNTJobn1`
 
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
@@ -156,6 +216,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 ## Learning Items
 
 `tblNuFiXiKBFaToXy` · [Index](#table-index)
+
+View · Grid view · `grid` · `viwKhqBdnEKrMu6gh`
 
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
@@ -190,6 +252,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 
 `tblTHnvwBZTwWSPYr` · [Index](#table-index)
 
+View · Grid view · `grid` · `viwxYLt8gtILtMfV2`
+
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
 | **Source ID** | singleLineText | `fldFC6jpfvyVBTH1H` | — |
@@ -210,6 +274,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 ## Student Learning States
 
 `tblwocgGzz2Jdfo68` · [Index](#table-index)
+
+View · Grid view · `grid` · `viwTWIB4ppJNkas84`
 
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
@@ -253,6 +319,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 
 `tbllNZ5YVap99nfxg` · [Index](#table-index)
 
+View · Grid view · `grid` · `viwzzsSj3SCOgOyMa`
+
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
 | **State ID** | singleLineText | `fldNrJfvWsMsdLBEV` | — |
@@ -268,6 +336,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 ## Assessments
 
 `tblQgH0gMKXAlzbyH` · [Index](#table-index)
+
+View · Grid view · `grid` · `viw4zwePrsBhTbpor`
 
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
@@ -292,6 +362,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 
 `tblLeTVTx4oD4xM9n` · [Index](#table-index)
 
+View · Grid view · `grid` · `viwe8kLTGbvBuUVgF`
+
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
 | **Question ID** | singleLineText | `fld5dfe8fTCt9F0Z9` | — |
@@ -311,6 +383,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 ## Evidence
 
 `tbluiD7ukwvRZoFMb` · [Index](#table-index)
+
+View · Grid view · `grid` · `viw2e2PcxlXZxFg4v`
 
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
@@ -334,6 +408,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 
 `tbl3Gi2muYMEEoqwC` · [Index](#table-index)
 
+View · Grid view · `grid` · `viweFQdWEeWbSnTYW`
+
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
 | **Mistake ID** | singleLineText | `fldYXl6QO7QXXCCNC` | — |
@@ -355,6 +431,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 
 `tblGIZtfIir9zhXap` · [Index](#table-index)
 
+View · Grid view · `grid` · `viwtgQhGKJIVvzE0A`
+
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
 | **Observation ID** | singleLineText | `fldjiKqjdEscb0Vk2` | — |
@@ -372,6 +450,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 ## Revisions
 
 `tblbPBaa5ndauiUa6` · [Index](#table-index)
+
+View · Grid view · `grid` · `viwZesXc0wp0UVt0M`
 
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
@@ -398,6 +478,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 
 `tblrZE8YI2bHt2IBO` · [Index](#table-index)
 
+View · Grid view · `grid` · `viwffhws9tZl48nI2`
+
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
 | **Session ID** | singleLineText | `fldpdnO8BCzHuqK6D` | — |
@@ -415,6 +497,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 ## Curriculum Coverage
 
 `tblP4AoH3KoZypPpz` · [Index](#table-index)
+
+View · Grid view · `grid` · `viwdz9Z1oAyUDaIBV`
 
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
@@ -442,6 +526,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 ## Source Processing Jobs
 
 `tblnxoFoyDRcfgBrg` · [Index](#table-index)
+
+View · Grid view · `grid` · `viwLhfsK5gqMxK9fH`
 
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
@@ -474,6 +560,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 
 `tblFh9ZpmhWfKiSWb` · [Index](#table-index)
 
+View · Grid view · `grid` · `viwfaYikp9OfF344l`
+
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |
 | **Note ID** | singleLineText | `fldBfNUEeGyau5ICG` | — |
@@ -504,6 +592,8 @@ No row audit, automation inventory or workflow validation is implied by this lis
 ## Plugin Registry
 
 `tbl9RvRCFMuyP3jxt` · [Index](#table-index)
+
+View · Grid view · `grid` · `viwYlgJzrPAs7jFmi`
 
 | Field | Type | Field ID | Link, options or inputs |
 | --- | --- | --- | --- |

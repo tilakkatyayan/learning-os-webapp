@@ -2,6 +2,27 @@
 
 This log describes application and documentation changes. Student learning history belongs in Airtable. Dates for historical commits use the Git committer date. See the [tracker](IMPLEMENTATION_TRACKER.md) for verification and pending work.
 
+## 16 December 2026 · Phase 0 dependency review
+
+- Reconciled all 13 registry entries in the [dependency map](DEPENDENCY_MAP.md) and identified the external evidence needed for D15. Added six synthetic review examples in the [regression guide](REGRESSION_TESTS.md). All 24 measured outcomes reproduced. WP-01 remains open.
+- No application, schema, learner data, Cloud configuration or deployment changes.
+
+## 16 December 2026 · Step 5.3 baseline
+
+- Expanded the [regression report](REGRESSION_TESTS.md) with reproducible mock and browser checks, severity, missing workflows and nine known failures. Retained the existing test suite and planned integrity cases.
+- Added the [recovery plan](BACKUP_AND_RECOVERY.md) and recorded the [Phase 0 gate](IMPLEMENTATION_TRACKER.md#phase-0-completion-gate). WP-01 stays open. Only documentation and isolated test helpers changed.
+
+## 16 December 2026 · Step 5.2 Airtable audit
+
+- Verified the [data dictionary](DATA_DICTIONARY.md) against live Family metadata. Documented the returned views, exact formula expressions, linked counts and calculation limits.
+- Recorded scoped read-only checks in the [tracker](IMPLEMENTATION_TRACKER.md). Kept learner-specific findings in a private report outside the checkout. No Airtable, application or environment changes.
+
+## 16 December 2026 · Step 5.1 application audit
+
+- Documented the legacy request path, permissions, learning workflows, display calculations, failure handling and deployment assumptions at `d949a32` in the [architecture](ARCHITECTURE.md).
+- Mapped feature dependencies, regression risks, potential Family reuse and unverified external workflows in the [dependency map](DEPENDENCY_MAP.md). Recorded eight passing offline checks and remaining WP-01 work in the [tracker](IMPLEMENTATION_TRACKER.md).
+- Documentation only. No changes to application behavior, dependencies, Cloud settings, Airtable or deployment.
+
 ## 13 December 2026 · Setup Step 4.2
 
 - Aligned the [master roadmap](MASTER_ROADMAP.md) with implementation Phases 0–6. Added phase-specific dependencies, steps, risk references, acceptance tests, rollback plans and completion conditions.
