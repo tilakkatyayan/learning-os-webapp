@@ -86,6 +86,14 @@ A read-only check of the Family [Plugin Registry](DATA_DICTIONARY.md#plugin-regi
 | Planned, disabled · Entrance pathways | Requires school foundations and verified examination syllabi. | No current school workflow needs this plugin. Leave outside the current implementation. |
 | Scaffold · Hybrid retrieval | Requires ingested chunks and an index. Withhold grounded generation on failure. | No retrieval implementation here. Confirm provider and validation history before relying on it. |
 
+### Owner-reported workflow
+
+**16 December 2026.** The owner requests chapter notes or a quiz in ChatGPT, then separately asks ChatGPT to update Airtable. The owner reports no other known update tools. ChatGPT can suggest marks. The owner verifies and approves them under [D15](DECISION_LOG.md). This workflow is independent of the legacy web app's placeholder buttons.
+
+The likely destinations to check are Learning Notes for notes and Assessments or Questions for tests. The exact tables, field mapping and mechanism for any individual write remain unverified. Teacher Home and parent reporting are registry references only. No separate use was reported. Treat the ChatGPT workflow as a potential existing writer when designing future features to avoid duplicate writes.
+
+For verification, trace one **existing** update from a redacted ChatGPT action result to the corresponding saved item using a non-identifying description and time. Record the tool, affected fields and outcome. Keep private evidence outside Git. A prior success message alone cannot establish which fields changed. Do not issue a new write to obtain this evidence.
+
 ### Evidence required for D15
 
 The registry identifies **Teacher Home** and a possible reporting interface as places to check. The single grid view per table in the schema inventory does not resolve whether interface pages exist. A manual workflow is a valid outcome. If no tool is used, record the owner's confirmation and scope. For active tools, request only redacted evidence.

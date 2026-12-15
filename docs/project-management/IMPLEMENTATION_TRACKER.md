@@ -6,13 +6,13 @@ This file records engineering progress only. See the [roadmap](MASTER_ROADMAP.md
 
 ## Next action
 
-Reconcile the Step 5.2 findings with authorized workflow evidence. Carry forward the [external evidence gaps](DEPENDENCY_MAP.md#external-workflows-and-open-evidence). Review D15 against the [synthetic examples](REGRESSION_TESTS.md#synthetic-review-examples-for-d15). Confirm whether Teacher Home, reporting interfaces, forms or other writers are used. Use only Family Learning OS, Mayank only. Do not modify or migrate production data. Run the legacy application offline only.
+Verify one existing [ChatGPT update](DEPENDENCY_MAP.md#owner-reported-workflow) using redacted action and destination evidence. Review proposed reuse decisions against that workflow. The owner confirmed grading authority under [D15](DECISION_LOG.md). No further decision on who approves marks is needed. Use only Family Learning OS, Mayank only. Do not modify or migrate production data. Run the legacy application offline only.
 
 **Setup Step 4.1 · ChatGPT Project settings** · The owner reported creating the ChatGPT Project and uploading the Step 4.2 ZIP. The [project instructions](../../AGENTS.md) are available to Codex. Verify separately that the instructions were saved in ChatGPT Project settings.
 
 ## Setup Step 4.2 and implementation status
 
-The [seven-phase roadmap](MASTER_ROADMAP.md) is written. **Implementation Phase 0 remains in progress.** The initial Family audit verifies the base, learner and schema. External workflows, reuse decisions and D15 remain open. Phases 1–6 are planned. The baseline package changes documentation and isolated test helpers only.
+The [seven-phase roadmap](MASTER_ROADMAP.md) is written. **Implementation Phase 0 remains in progress.** The initial Family audit verifies the base, learner and schema. External execution and reuse review remain open under D15. Phases 1–6 are planned. The baseline package changes documentation and isolated test helpers only.
 
 The table follows execution order and retains the existing package IDs. WP-14 starts with activity monitoring in Phase 4. WP-13 extends that view with evaluated outcomes in Phase 5. The implementation phase numbers are separate from the project setup checklist.
 
@@ -23,7 +23,7 @@ Use **Planned** for unstarted work, **In progress** for active work, **Blocked**
 | ID | Phase | Package | State | Evidence or next check | Risks to review |
 | --- | --- | --- | --- | --- | --- |
 | WP-00 | 0 | Repository context | Verified | Repository baseline and documentation checks below | R03, R06 |
-| WP-01 | 0 | Learner and workflow audit | In progress | D07 confirmed. Steps 5.1–5.3 recorded below. D15, external workflows and reuse review remain open. | R01–R07, R12–R14 |
+| WP-01 | 0 | Learner and workflow audit | In progress | D07 confirmed. Steps 5.1–5.3 recorded below. D15 authority confirmed. External execution and reuse review remain open. | R01–R07, R12–R14 |
 | WP-02 | 1 | Safe development and recovery | Planned | Rehearse isolated restore, correction and retry. INT-01, INT-02, INT-07 | R07, R08, R13 |
 | WP-03 | 1 | Access and compatibility | Planned | Verify D08 and Family-only adapter. Deny unrelated reads. Test capped results and offline goal fixture. INT-05 | R01–R06, R12 |
 | WP-04 | 2 | Syllabus and coverage | Planned | Confirm D09 and reconcile subjects, chapters and topics | R11 |
@@ -54,11 +54,17 @@ Use **Planned** for unstarted work, **In progress** for active work, **Blocked**
 | [Backup and recovery plan](BACKUP_AND_RECOVERY.md) | Plan documented and pre-step files verified by isolated extraction. Airtable recovery remains untested. |
 | Implementation tracker | WP-00 verified. WP-01 open under D15. |
 
-Before Phase 1, reconcile external settings and redacted execution evidence with actual producers and consumers. Review reuse decisions and confirm who can verify mixed evidence, finish outstanding evaluations and approve traceable corrections. Record D15 and reassess the gate. A successful Airtable write test has no isolated target or writer here. Do not point the legacy reader at production.
+Before Phase 1, verify the reported ChatGPT workflow, review reuse decisions and reassess the gate. A successful Airtable write test has no isolated target or writer here. Do not point the legacy reader at production.
+
+## Verification record · WP-01 owner review
+
+16 December 2026 IST · Owner confirmed ChatGPT as the only known update workflow and retained verification and approval of suggested grades and corrections. [D15](DECISION_LOG.md) records this decision. Actual transport, prior write outcomes and plugin execution remain unverified. The decision does not finalize past assessments or permit production changes.
+
+Codex verified the published GitHub baseline `72a55cd` and reproduced all 24 outcomes, 15 passes and nine known failures. This revision is the recovery point for the owner review documentation. The Cloud checkout was previously pinned to `d949a32`. Cloud configuration and runtime code were unchanged.
 
 ## Verification record · WP-01 external dependency review
 
-16 December 2026 IST · Codex reviewed the six non-secret registry fields listed in the [dependency map](DEPENDENCY_MAP.md#external-workflows-and-open-evidence). All 13 declarations were reconciled with schema and code evidence. Teacher Home and the reporting interface remain unverified. No learner records were queried for this follow-up. The owner must confirm actual workflows and authority under [D15](DECISION_LOG.md). No decision or connection is inferred from an enabled flag.
+16 December 2026 IST · Codex reviewed the six non-secret registry fields listed in the [dependency map](DEPENDENCY_MAP.md#external-workflows-and-open-evidence). All 13 declarations were reconciled with schema and code evidence. Teacher Home and the reporting interface remain unverified. No learner records were queried for this follow-up. The later owner review above records the reported workflow and decision authority under [D15](DECISION_LOG.md). No decision or connection is inferred from an enabled flag.
 
 All 24 offline results matched the Step 5.3 baseline on `d949a32`, including the nine known failures. INT-07 and INT-08 now have concrete review examples, still unexecuted. No application change or production operation. The Step 5.3 documentation package is the recovery point for this follow-up.
 

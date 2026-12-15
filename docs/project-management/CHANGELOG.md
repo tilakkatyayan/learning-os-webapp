@@ -2,6 +2,11 @@
 
 This log describes application and documentation changes. Student learning history belongs in Airtable. Dates for historical commits use the Git committer date. See the [tracker](IMPLEMENTATION_TRACKER.md) for verification and pending work.
 
+## 16 December 2026 · Owner review
+
+- Recorded owner verification and approval of ChatGPT grade suggestions under [D15](DECISION_LOG.md). Mapped the [reported update workflow](DEPENDENCY_MAP.md#owner-reported-workflow) and narrowed the remaining verification to existing execution evidence and reuse review.
+- Confirmed the GitHub baseline and reproduced the 24 offline outcomes. No application, production data or Cloud configuration changes.
+
 ## 16 December 2026 · Phase 0 dependency review
 
 - Reconciled all 13 registry entries in the [dependency map](DEPENDENCY_MAP.md) and identified the external evidence needed for D15. Added six synthetic review examples in the [regression guide](REGRESSION_TESTS.md). All 24 measured outcomes reproduced. WP-01 remains open.

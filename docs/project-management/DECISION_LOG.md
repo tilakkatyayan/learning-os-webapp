@@ -1,6 +1,6 @@
 # Engineering decision log
 
-Read alongside the [master roadmap](MASTER_ROADMAP.md) and [risk register](RISK_REGISTER.md). Entries recorded on 13 December 2026 distinguish owner instructions, observed behavior and decisions still needed. An existing implementation is evidence of how the app works today, never automatic approval for future use.
+Read alongside the [master roadmap](MASTER_ROADMAP.md) and [risk register](RISK_REGISTER.md). Dated entries distinguish owner instructions, observed behavior and decisions still needed. An existing implementation is evidence of how the app works today, never automatic approval for future use.
 
 ## Standing rules and existing contracts
 
@@ -19,13 +19,22 @@ Read alongside the [master roadmap](MASTER_ROADMAP.md) and [risk register](RISK_
 
 **D14 · Engineering safeguard** — Run legacy code without a token. Its mappings have zero ID overlap with the Family schema. Use synthetic offline fixtures until the Family-specific adapter and access checks are in place. Cloud start instructions are operational guidance only. They do not narrow token permissions.
 
+## D15 · Owner review and evidence handling
+
+**16 December 2026 · Owner authority confirmed. External execution evidence remains open.**
+
+- The owner requests notes or quizzes in ChatGPT and explicitly requests Airtable updates. This is the only update workflow known to the owner. No other tool, interface, form or automation was reported in use. See the [dependency review](DEPENDENCY_MAP.md#owner-reported-workflow).
+- ChatGPT may suggest grades. The owner verifies genuine work, checks outstanding marking and approves grades and corrections. A suggestion, content-generation request or previous approval cannot finalize a new attempt. Incomplete evaluation stays pending even after a review request.
+- Preserve reported results, original versions and the basis of each claim. Separate validation examples from genuine work and exclude them from progress. General confidence in school records cannot settle disputed detail or establish mastery. Any future correction requires traceability and separate D13 authorization for production changes.
+- No specific grade, correction or production action was approved by this policy decision. D10 still governs future detailed scoring rules.
+
 ## Open decisions
 
 Record the owner's actual decision, date, scope, alternatives, rationale and evidence before proceeding past the listed boundary. No option below has been selected on the owner's behalf.
 
 | ID | Before | Question and material to review |
 | --- | --- | --- |
-| D15 | Closing WP-01 | Verify external writers, actual plugin connections and the treatment of mixed or disputed evidence. Document who can confirm provenance, outstanding marking and corrections. Retain every original. |
+| D15 | Closing WP-01 | Verify how the reported ChatGPT update reaches Airtable and reconcile evidence of actual plugin execution. Owner authority and mixed evidence handling are recorded above. |
 | D08 | WP-02 and WP-03 | Which identities, roles and guardians may read, evaluate, correct or receive work? Approve the isolation, recovery and retention model, including loss of guardian access. |
 | D09 | WP-04 | Which academic year, medium, subject choices and authoritative syllabus editions apply? Record a source reference and reconciliation for each subject before publishing coverage figures. |
 | D10 | WP-09 through WP-11 | Who can evaluate and finalize work? Approve required rubric items, absences, partial credit, corrections, eligible evidence and mastery calculations. Review worked examples with missing results and zero marks. |
