@@ -1,18 +1,18 @@
 # Mayank Learning OS implementation tracker
 
-**16 December 2026 (IST)** · Steps 5.1–5.3 recorded against `d949a32`. **Phase 1 is on hold.** Roadmap Phase 0, WP-01 remains in progress. The base and learner are confirmed. The unchanged legacy app cannot safely read the Family schema. The published Cloud configuration matches the audited source.
+**16 December 2026 (IST) · Phase 0 approved for discovery.** WP-00 and WP-01 are verified within the scope of D15. All nine known failures remain open. Phase 1 implementation awaits review and explicit package approval.
 
 This file records engineering progress only. See the [roadmap](MASTER_ROADMAP.md) for scope and acceptance. Do not infer student progress, curriculum completeness or release approval from a passing check.
 
 ## Next action
 
-Verify one existing [ChatGPT update](DEPENDENCY_MAP.md#owner-reported-workflow) using redacted action and destination evidence. Review proposed reuse decisions against that workflow. The owner confirmed grading authority under [D15](DECISION_LOG.md). No further decision on who approves marks is needed. Use only Family Learning OS, Mayank only. Do not modify or migrate production data. Run the legacy application offline only.
+Review Phase 1 safety work under D08. Keep the app offline and use synthetic fixtures only. No package, live access, migration or deployment has been authorized by the discovery decision.
 
 **Setup Step 4.1 · ChatGPT Project settings** · The owner reported creating the ChatGPT Project and uploading the Step 4.2 ZIP. The [project instructions](../../AGENTS.md) are available to Codex. Verify separately that the instructions were saved in ChatGPT Project settings.
 
 ## Setup Step 4.2 and implementation status
 
-The [seven-phase roadmap](MASTER_ROADMAP.md) is written. **Implementation Phase 0 remains in progress.** The initial Family audit verifies the base, learner and schema. External execution and reuse review remain open under D15. Phases 1–6 are planned. The baseline package changes documentation and isolated test helpers only.
+The [roadmap](MASTER_ROADMAP.md) follows the owner’s six implementation phases after discovery. Phase 0 acceptance covers the audit and baseline only. External attribution remains unverified under [D15](DECISION_LOG.md).
 
 The table follows execution order and retains the existing package IDs. WP-14 starts with activity monitoring in Phase 4. WP-13 extends that view with evaluated outcomes in Phase 5. The implementation phase numbers are separate from the project setup checklist.
 
@@ -23,15 +23,15 @@ Use **Planned** for unstarted work, **In progress** for active work, **Blocked**
 | ID | Phase | Package | State | Evidence or next check | Risks to review |
 | --- | --- | --- | --- | --- | --- |
 | WP-00 | 0 | Repository context | Verified | Repository baseline and documentation checks below | R03, R06 |
-| WP-01 | 0 | Learner and workflow audit | In progress | D07 confirmed. Steps 5.1–5.3 recorded below. D15 authority confirmed. External execution and reuse review remain open. | R01–R07, R12–R14 |
+| WP-01 | 0 | Learner and workflow audit | Verified | Owner approved discovery with D15 limitations. See the gate below. | R01–R07, R12–R14 |
 | WP-02 | 1 | Safe development and recovery | Planned | Rehearse isolated restore, correction and retry. INT-01, INT-02, INT-07 | R07, R08, R13 |
 | WP-03 | 1 | Access and compatibility | Planned | Verify D08 and Family-only adapter. Deny unrelated reads. Test capped results and offline goal fixture. INT-05 | R01–R06, R12 |
-| WP-04 | 2 | Syllabus and coverage | Planned | Confirm D09 and reconcile subjects, chapters and topics | R11 |
-| WP-05 | 2 | Unified activity, teaching and self-study | Planned | Trace source IDs, curriculum, resumption and deduplicated session time | R02, R07, R09 |
+| WP-04 | 2 | Curriculum identity for activities | Planned | D09 references for activity examples. Complete mapping in WP-14 | R11 |
+| WP-05 | 2 | Unified activity, teaching and self-study | Planned | Verify source links, resumption, deduplicated time and migration rehearsal | R02, R07, R09 |
 | WP-06 | 3 | Notes | Planned | Verify partial, complete and corrected versions. INT-03, INT-08 | R07, R09, R14 |
-| WP-07 | 3 | Practice and homework | Planned | Preserve attempts and distinguish returned, overdue and submitted work | R07, R09 |
+| WP-07 | 3 | Question bank, practice and homework | Planned | Preserve attempts and distinguish returned, overdue and submitted work | R07, R09 |
 | WP-08 | 4 | English skills and vocabulary | Planned | Verify recall and context, grammar, reading, writing and speaking | R09–R11 |
-| WP-14 | 4 | Subject dashboards | Planned | Confirm D12 period and denominator rules. Verify activity and coverage. Defer assessed indicators to WP-13. | R02, R04, R08, R11 |
+| WP-14 | 4 | Curriculum mapping and subject dashboards | Planned | Complete D09 across enrolled subjects. Confirm D12 period and denominator rules. Verify activity and coverage. Defer assessed indicators to WP-13. | R02, R04, R08, R11 |
 | WP-09 | 5 | Quizzes and examinations | Planned | Confirm D10 and test incomplete marking. INT-04 | R07–R09 |
 | WP-10 | 5 | Oral assessments | Planned | Check rubric completion and D11 before any recording | R09, R10 |
 | WP-11 | 5 | Evidence and mastery | Planned | Recompute approved examples and prove exclusion rules. INT-01 through INT-04 | R07–R09 |
@@ -42,9 +42,9 @@ Use **Planned** for unstarted work, **In progress** for active work, **Blocked**
 
 ## Phase 0 completion gate
 
-**Hold at Phase 0.** The current checkout is understood. Outside systems, data provenance and decisions about reuse remain unresolved. No implementation, migration or deployment has started.
+**Approved with limits · 16 December 2026 IST.** The owner accepted the unknown historical writer and any unseen integrations as explicit discovery limitations. No critical failure has been waived for implementation or release.
 
-| Required evidence | Status at Step 5.3 |
+| Required evidence | Status at closure |
 | --- | --- |
 | [Application inventory](ARCHITECTURE.md) | All checked-in runtime components mapped. External hosting and access controls remain unverified. |
 | [Airtable dictionary](DATA_DICTIONARY.md) | Complete for visible schema metadata, 20 tables and 323 fields. Interface and automation configurations remain inaccessible. |
@@ -52,9 +52,24 @@ Use **Planned** for unstarted work, **In progress** for active work, **Blocked**
 | [Baseline report](REGRESSION_TESTS.md) | 24 executable results and 13 missing or blocked workflow checks documented. |
 | [Known bug list](REGRESSION_TESTS.md#known-bugs-reproduced) | Nine reproduced failures, including two critical access and selection issues. No repairs. |
 | [Backup and recovery plan](BACKUP_AND_RECOVERY.md) | Plan documented and pre-step files verified by isolated extraction. Airtable recovery remains untested. |
-| Implementation tracker | WP-00 verified. WP-01 open under D15. |
+| Implementation tracker | WP-00 and WP-01 verified for discovery. D15 resolved for that scope only. |
 
-Before Phase 1, verify the reported ChatGPT workflow, review reuse decisions and reassess the gate. A successful Airtable write test has no isolated target or writer here. Do not point the legacy reader at production.
+## Verification record · Phase 0 closure
+
+16 December 2026 IST · Codex · Owner approved D15 for discovery. Source and baseline replay at `38f3e7f`. Recovery is the pre-closure documentation archive plus that commit. All 19 tracked files were restored byte for byte in an isolated directory. No student backup or recovery was performed.
+
+- Reviewed the [architecture](ARCHITECTURE.md), [dependency map](DEPENDENCY_MAP.md), [dictionary](DATA_DICTIONARY.md) and [test cases](REGRESSION_TESTS.md) against the actual checkout. The live metadata-only comparison matched 20 table IDs, 323 field IDs, names and types, primary fields, formula definitions, count links, select options, numeric precision, 57 inverse pairs, 13 direct owner links and 20 returned views. No legacy table or field ID overlaps. No learner records were read in this comparison.
+- All 24 offline outcomes matched the report. The 15 passes include the original eight, startup and all six passing diagnostics. Nine failures, nine missing workflows and four blocked external checks remain. INT-01–08 remain planned. Ownership in discovery used an exact scoped lookup. Legacy row-order selection is still defective.
+- Reuse the existing entity relationships, note versions, job links, assessment and question records. Validate each source before integrating it. Defer new storage, external delivery and any migration until the relevant gaps and permissions are reviewed. Apply the [revised sequence](MASTER_ROADMAP.md) to later packages.
+- The published development configuration was based on `d949a32`. Confirm the intended branch and files before starting a new Cloud task. A current working copy can differ from the saved pin. See the [changelog](CHANGELOG.md) for the documentation changes.
+
+The following dated verification entries preserve earlier findings and decisions as recorded at the time. The closure above supersedes their pending discovery status.
+
+## Verification record · WP-01 historical comparison
+
+16 December 2026 IST · Codex corroborated the reported note registrations and their linked processing jobs through owner-scoped, read-only queries. Reuse the existing tables. The writer, creation of the tables themselves and any separate assessment update remain unverified. No production changes or replays. The private comparison stays outside Git.
+
+All 24 offline outcomes matched the baseline at `38f3e7f`, with 15 passes and nine known failures. This revision is the documentation recovery point. D15 remains open for execution evidence and review of residual uncertainty.
 
 ## Verification record · WP-01 owner review
 

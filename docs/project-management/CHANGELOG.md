@@ -2,6 +2,15 @@
 
 This log describes application and documentation changes. Student learning history belongs in Airtable. Dates for historical commits use the Git committer date. See the [tracker](IMPLEMENTATION_TRACKER.md) for verification and pending work.
 
+## 16 December 2026 · Phase 0 closure
+
+- Recorded the owner's [D15 approval](DECISION_LOG.md) with unknown integrations and writer attribution carried forward. Updated the [tracker](IMPLEMENTATION_TRACKER.md#phase-0-completion-gate), architecture and dependency review. All nine known failures remain open.
+- Aligned the [roadmap](MASTER_ROADMAP.md) with early assessment validation, specialized activity links and migration rehearsal, the question bank and full curriculum mapping in Phase 4. Verified schema metadata and the offline baseline. No runtime, test code, schema, data or deployment changes.
+
+## 16 December 2026 · Historical update comparison
+
+- Verified the saved note and source job relationships described in the historical account. Recorded the [limits of writer attribution](DEPENDENCY_MAP.md#owner-reported-workflow) and retained the private comparison outside Git. No application or Airtable changes.
+
 ## 16 December 2026 · Owner review
 
 - Recorded owner verification and approval of ChatGPT grade suggestions under [D15](DECISION_LOG.md). Mapped the [reported update workflow](DEPENDENCY_MAP.md#owner-reported-workflow) and narrowed the remaining verification to existing execution evidence and reuse review.

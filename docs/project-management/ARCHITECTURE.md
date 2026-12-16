@@ -77,7 +77,7 @@ There is no subject dashboard, syllabus denominator, assessment total, revision 
 
 The only automatic browser action is the initial read, plus a timer that hides the mode message. The checkout contains no scheduled task, webhook receiver, queue, plugin runner, OCR or retrieval client, report sender or Airtable writer. It contains no definitions for externally hosted Airtable views, forms, scripts or automations.
 
-The saved dictionary shows four formulas and two counts. [Student Learning States](DATA_DICTIONARY.md#student-learning-states) derives Days Since Last Review and Forgetting Risk from **Last Tested**, even though Last Revised exists. Child Coverage takes Learning Item as input. Mistake Count and Evidence Count count links. [Assessments](DATA_DICTIONARY.md#assessments) derives Percentage from Score and Total Marks. The app reads none of these Family fields. Current expressions, date boundaries, zero denominators, missing scores and evidence eligibility remain unverified. A link count cannot show how many entries are authentic or fully evaluated.
+The saved dictionary shows four formulas and two counts. [Student Learning States](DATA_DICTIONARY.md#student-learning-states) derives Days Since Last Review and Forgetting Risk from **Last Tested**, even though Last Revised exists. Child Coverage takes Learning Item as input. Mistake Count and Evidence Count count links. [Assessments](DATA_DICTIONARY.md#assessments) derives Percentage from Score and Total Marks. The app reads none of these Family fields. The [computed fields](DATA_DICTIONARY.md#computed-fields) were subsequently verified in metadata. Date boundaries, missing scores and evidence eligibility still need fixture checks. A link count cannot show how many entries are authentic or fully evaluated.
 
 The [external dependency inventory](DEPENDENCY_MAP.md#external-workflows-and-open-evidence) compares prior registry declarations with the actual source. A registry status cannot establish that a job ran or identify what it wrote.
 
@@ -110,7 +110,7 @@ Additional one-time checks used an in-memory reader, mocked HTTP responses and a
 
 ## Family Learning OS design for review
 
-The [master roadmap](MASTER_ROADMAP.md) and [implementation tracker](IMPLEMENTATION_TRACKER.md) keep WP-01 open. The following design has no live connection in this app.
+The owner closed discovery with the limitations in the [tracker](IMPLEMENTATION_TRACKER.md). The following design has no live connection in this app.
 
 ```text
 Authorized learner or guardian
@@ -125,4 +125,4 @@ Authorized learner or guardian
 3. Keep teaching, self-study, homework, practice, coverage, notes and confidence distinct from assessed outcomes. Preserve originals and link corrections. Never finalize incomplete written or oral evaluations. Exclude synthetic material. Only eligible authentic evidence under approved rules may support mastery.
 4. Separate pending work, evaluated results, mistakes, revision, mastery and coverage in any subject dashboard or parent report. Recheck recipient permissions and reconcile periods and totals. Test denial and conflicts in isolation before any integration.
 
-**Outstanding review.** D15 requires evidence for external readers, writers, plugin execution and disputed or mixed evidence before Phase 0 can close. D08 governs later access design. No design here authorizes implementation, production changes, historical deletion or deployment.
+**Outstanding review.** The owner accepted the unresolved historical writer and unseen integrations for discovery under D15. Verify any affected external dependency before relying on it. D08 governs later access design. No design here authorizes implementation, production changes, historical deletion or deployment.

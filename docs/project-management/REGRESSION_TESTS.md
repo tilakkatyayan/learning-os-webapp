@@ -3,7 +3,7 @@
 **Step 5.3 · 16 December 2026 IST · Phase 0 · WP-01**
 Application source [d949a32](https://github.com/tilakkatyayan/learning-os-webapp/commit/d949a32bbc281c900acec387a42020d0f465cdb7) with local Step 5.1 and 5.2 documentation. Python 3.12.14, Node 24.22.3 and Chromium 156 on Codex Cloud.
 
-**24 executed · 15 passed · 9 failed.** The original eight checks still pass. Fresh startup passed. Fifteen additional measurements returned six passes and nine failures. The nine failures are the known bug list below. Missing capabilities and external checks appear separately and receive no pass credit. No repairs were attempted. Phase 0 stays open.
+**24 executed · 15 passed · 9 failed.** The original eight checks still pass. Fresh startup passed. Fifteen additional measurements returned six passes and nine failures. The nine failures are the known bug list below. Missing capabilities and external checks appear separately and receive no pass credit. No repairs were attempted. The owner subsequently accepted this discovery baseline with all nine failures still open. See the [tracker](IMPLEMENTATION_TRACKER.md#phase-0-completion-gate).
 
 The tested application is a legacy reader. Its five table IDs and 56 field IDs have zero overlap with the verified Family schema. All execution here used either no token or a dummy in an isolated mock. No production reads, writes, logins, deliveries, job triggers or API credentials were used. Step 5.2 observations are historical corroboration only.
 

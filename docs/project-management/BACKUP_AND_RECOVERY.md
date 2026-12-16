@@ -9,6 +9,7 @@ The application stays offline. This document grants no permission to copy, chang
 | --- | --- | --- |
 | Application | Git source `d949a32`. Server, interface, launcher and tests unchanged during Steps 5.1–5.3. | Git cannot restore Airtable or external systems. |
 | Local pre-5.3 files | Private Cloud archive `Mayank-Phase0-before-5.3.zip` outside the checkout. Includes the 16 tracked files as they stood after Steps 5.1 and 5.2. SHA-256 `79aa8946a9cc3361d202d69ce5cd58e598c4af9f255ffe03be969e97cc3f48e5`. | All 16 files extracted to a temporary directory and matched byte for byte. Workspace-local copy only. It excludes .git, private reports, environment settings, untracked files, credentials and Airtable data. |
+| Prior to Phase 0 closure | Private Cloud archive `Mayank-Pre-Phase-0-closure.zip` outside the checkout. SHA-256 `fcd80491a53b84203e0a9d234a5ba62de3b5dda48b9b9b9ab4e3b6c97c9080fb`. | All 19 tracked files at `38f3e7f` including pending historical comparison edits matched on isolated extraction. No Airtable data. |
 | Family data and configuration | Schema inventory and scoped audit only. | No recoverable record snapshot, attachment backup, automation export, interface export or tested restore is established. The dictionary and report cannot reconstruct history. |
 
 ## Restore local code or documentation

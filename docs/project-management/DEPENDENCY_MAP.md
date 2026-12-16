@@ -36,7 +36,7 @@ Each row follows an input to its consumer. File links refer to the audited sourc
 
 ## Family workflows and reuse review
 
-**Evidence boundary.** The 13 December [dictionary](DATA_DICTIONARY.md#table-index) is a prior snapshot. Step 5.1 parsed the checked-in rows, compared table counts and primary fields, checked ID uniqueness and field types, and followed every inverse field ID back to its declared table and label. The snapshot has 20 tables, 323 fields, 114 link fields in 57 reciprocal pairs and 13 tables with direct Student links. No legacy table or field IDs overlap. These are internal consistency checks. Current schema drift, row ownership and external workflows require separate evidence.
+**Evidence boundary.** The [dictionary](DATA_DICTIONARY.md#table-index) was refreshed on 16 December after the original 13 December inventory. Step 5.1 parsed the checked-in rows, compared table counts and primary fields, checked ID uniqueness and field types, and followed every inverse field ID back to its declared table and label. The snapshot has 20 tables, 323 fields, 114 link fields in 57 reciprocal pairs and 13 tables with direct Student links. No legacy table or field IDs overlap. These are internal consistency checks. Current schema drift, row ownership and external workflows require separate evidence.
 
 ### Ownership checks before integration
 
@@ -47,7 +47,7 @@ Each row follows an input to its consumer. File links refer to the audited sourc
 
 ### Existing structures and potential consumers
 
-No Family table below is read or written by the current app. The linked dictionary sections supply field definitions. The inputs and outputs describe potential data paths. External producers, operating rules and actual consumers remain open under D15. Reuse and extension recommendations are provisional pending that review.
+No Family table below is read or written by the current app. The linked dictionary sections supply field definitions. The inputs and outputs describe potential data paths. The following reuse decisions were reviewed for planning under D15. Use existing structures first and check external producers again before any change that depends on them.
 
 | Need and upstream source | Existing key, unit and history | Potential downstream use | Disposition and regression risk |
 | --- | --- | --- | --- |
@@ -90,11 +90,13 @@ A read-only check of the Family [Plugin Registry](DATA_DICTIONARY.md#plugin-regi
 
 **16 December 2026.** The owner requests chapter notes or a quiz in ChatGPT, then separately asks ChatGPT to update Airtable. The owner reports no other known update tools. ChatGPT can suggest marks. The owner verifies and approves them under [D15](DECISION_LOG.md). This workflow is independent of the legacy web app's placeholder buttons.
 
-The likely destinations to check are Learning Notes for notes and Assessments or Questions for tests. The exact tables, field mapping and mechanism for any individual write remain unverified. Teacher Home and parent reporting are registry references only. No separate use was reported. Treat the ChatGPT workflow as a potential existing writer when designing future features to avoid duplicate writes.
+**Destination verified, writer unresolved · 16 December 2026.** The supplied historical account identified two tables and two note registrations. A fresh scoped GET confirmed both table IDs, both note topics, the reported creation day, current versions and review statuses, and reciprocal links to the corresponding source jobs. The original ChatGPT action response was unavailable. The current fields and row creation timestamps cannot establish who created the tables, which integration saved the notes or whether the fields have changed since creation.
 
-For verification, trace one **existing** update from a redacted ChatGPT action result to the corresponding saved item using a non-identifying description and time. Record the tool, affected fields and outcome. Keep private evidence outside Git. A prior success message alone cannot establish which fields changed. Do not issue a new write to obtain this evidence.
+Reuse Learning Notes and the existing Source Processing Jobs relationship for this workflow. Check for existing records before any future creation. Do not recreate the historical entries or infer approval, source verification or mastery. Assessments and Questions remain separate candidate destinations for test outcomes. The notes check establishes no assessment write path. Teacher Home and parent reporting remain registry references only.
 
-### Evidence required for D15
+Use existing revision history or audit evidence if available. A creator account alone may leave the client unidentified. If historical attribution is unavailable, keep it unknown. Never replay a production write for this audit. For a future separately approved operation, distinguish the requested change from the action result and a scoped read-back. Retain operation, timestamp, affected IDs and field checks privately. A timeout or ambiguous outcome requires reconciliation before any retry.
+
+### Remaining external evidence
 
 The registry identifies **Teacher Home** and a possible reporting interface as places to check. The single grid view per table in the schema inventory does not resolve whether interface pages exist. A manual workflow is a valid outcome. If no tool is used, record the owner's confirmation and scope. For active tools, request only redacted evidence.
 
@@ -105,11 +107,11 @@ The registry identifies **Teacher Home** and a possible reporting interface as p
 | External readers and writers | Name, operator, read or write direction, schedule or manual action, affected tables, export recipients and a redacted example. Do not share credentials. |
 | Evidence review | Who verifies source claims, who completes marking and who can authorize a linked correction. Preserve originals while decisions remain open. |
 
-**Before closing Phase 0**, reconcile the following with authorized, redacted evidence. Absence from this checkout cannot establish that an external process is absent.
+**Phase 0 closed with these limits accepted under [D15](DECISION_LOG.md).** Before relying on an external workflow or modifying its inputs, reconcile the following with authorized, redacted evidence. Absence from this checkout cannot establish that an external process is absent.
 
 1. Inventory active views, interfaces, forms, manual updates, scripts, scheduled automations, webhooks, external clients, exports and reports. For each, identify the owner, trigger, base and table scope, fields read or written, permissions and downstream recipient.
 2. Match a declaration to an actual configuration and redacted run or manual workflow example. Trace source key, timing, transformations, write destination, errors, retries, duplicate prevention and recovery. Verify formula definitions and readers before any field change. WP-16 delivery remains deferred.
-3. Resolve [D15](DECISION_LOG.md) with the owner. Establish who can attest provenance, separate validation detail from authentic work, complete outstanding marking and approve traceable corrections. Retain disputed originals. Keep disputed material out of progress and reports pending review.
+3. Apply D15. The owner verifies provenance, completes marking and approves corrections. Keep suggestions distinct from approval. Retain disputed originals. Keep disputed material out of progress and reports pending review.
 
 ## Safe order for a change
 
